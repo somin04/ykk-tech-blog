@@ -82,6 +82,7 @@ remaining = max(free["product_quantity"] - len(free["applicants"]), 0)
 
 템플릿은 이 값에 따라 버튼을 다르게 보여준다. 작성자 본인에게는 '나눔받기' 대신 '삭제하기' 버튼이 보이고, 이미 신청한 사람에게는 '신청완료', 수량이 다 떨어지면 '나눔마감'이 비활성화된 상태로 표시된다.
 
+{% raw %}
 ```html
 <button type="button" class="btn btn--primary" id="shareBtn"
         data-apply-url="{{ url_for('apply_free', free_key=free.key) }}"
@@ -89,6 +90,7 @@ remaining = max(free["product_quantity"] - len(free["applicants"]), 0)
   {% if applied %}신청완료{% elif remaining <= 0 %}나눔마감{% else %}나눔받기{% endif %}
 </button>
 ```
+{% endraw %}
 
 ![무료나눔 상세 화면](./images/explanation1-detail.png)
 
